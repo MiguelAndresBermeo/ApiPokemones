@@ -1,0 +1,48 @@
+<div style="padding: 20px; font-family: Arial, sans-serif;">
+  <h1 style="margin-top: 0;">Pokemones</h1>
+  
+  <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; margin-bottom: 30px;">
+    <div *ngFor="let poke of allPokemonList"
+      style="border: 1px solid #ddd; padding: 15px; text-align: center; background-color: #fff;">
+      
+      <div *ngIf="pokemonDetails[poke.name]" style="height: 100%;">
+        <img
+          *ngIf="pokemonDetails[poke.name].sprites.other['official-artwork'].front_default"
+          [src]="pokemonDetails[poke.name].sprites.other['official-artwork'].front_default"
+          [alt]="pokemonDetails[poke.name].name"
+          style="width: 80px; height: 80px; margin-bottom: 10px;"
+        />
+        <img
+          *ngIf="!pokemonDetails[poke.name].sprites.other['official-artwork'].front_default && pokemonDetails[poke.name].sprites.front_default"
+          [src]="pokemonDetails[poke.name].sprites.front_default"
+          [alt]="pokemonDetails[poke.name].name"
+          style="width: 80px; height: 80px; margin-bottom: 10px;"
+        />
+        
+        <h3 style="margin: 10px 0; font-size: 16px; text-transform: capitalize;">{{ pokemonDetails[poke.name].name }}</h3>
+        <p style="margin: 5px 0; color: #666; font-size: 12px;">#{{ pokemonDetails[poke.name].id }}</p>
+        
+        <div style="font-size: 11px; color: #666; margin: 8px 0; text-transform: capitalize;">
+          <span *ngFor="let type of pokemonDetails[poke.name].types; let last = last">
+            {{ type.type.name }}<span *ngIf="!last">/</span>
+          </span>
+        </div>
+        
+        <div style="font-size: 10px; line-height: 1.4;">
+          <p style="margin: 3px 0;">HP: {{ pokemonDetails[poke.name].stats[0]?.base_stat }}</p>
+          <p style="margin: 3px 0;">ATTACK: {{ pokemonDetails[poke.name].stats[1]?.base_stat }}</p>
+          <p style="margin: 3px 0;">DEFENSE: {{ pokemonDetails[poke.name].stats[2]?.base_stat }}</p>
+          <p style="margin: 3px 0;">SPECIAL-ATTACK: {{ pokemonDetails[poke.name].stats[3]?.base_stat }}</p>
+          <p style="margin: 3px 0;">SPECIAL-DEFENSE: {{ pokemonDetails[poke.name].stats[4]?.base_stat }}</p>
+          <p style="margin: 3px 0;">SPEED: {{ pokemonDetails[poke.name].stats[5]?.base_stat }}</p>
+        </div>
+      </div>
+      
+      <div *ngIf="!pokemonDetails[poke.name]" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+        Loading...
+      </div>
+    </div>
+  </div>
+
+</div>
+
